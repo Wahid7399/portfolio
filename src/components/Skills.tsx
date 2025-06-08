@@ -75,51 +75,57 @@ const Skills = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {skillCategories.map((category, categoryIndex) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: categoryIndex * 0.1 }}
-              viewport={{ once: true }}
-              className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300"
-            >
-              <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">
-                {category.title}
-              </h3>
-              <div className="space-y-4">
-                {category.skills.map((skill, skillIndex) => (
-                  <div 
-                    key={skill.name}
-                    onMouseEnter={() => setHoveredSkill(`${category.title}-${skill.name}`)}
-                    onMouseLeave={() => setHoveredSkill(null)}
-                    className="cursor-pointer"
-                  >
-                    <div className="flex justify-between items-center mb-2">
-                      <span className="text-gray-700 font-medium">{skill.name}</span>
-                      <span className={`text-sm font-semibold px-2 py-1 rounded-full text-white ${skill.color} transition-opacity duration-300 ${
-                        hoveredSkill === `${category.title}-${skill.name}` ? 'opacity-100' : 'opacity-70'
-                      }`}>
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        transition={{ duration: 1, delay: 0.5 + skillIndex * 0.1 }}
-                        viewport={{ once: true }}
-                        className={`h-full rounded-full ${skill.color} transition-all duration-300 ${
-                          hoveredSkill === `${category.title}-${skill.name}` ? 'shadow-lg scale-y-110' : ''
-                        }`}
-                      />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            viewport={{ once: true }}
+            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg"
+          >
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Programming Languages</h3>
+            <div className="flex flex-wrap gap-2">
+              {['Python', 'C++', 'JavaScript', 'R', 'SQL', 'Solidity', 'Assembly'].map((skill) => (
+                <span key={skill} className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg"
+          >
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Libraries and Tools</h3>
+            <div className="flex flex-wrap gap-2">
+              {['Scrapy', 'BigQuery', 'Selenium', 'Beautiful Soup', 'Linux', 'Git', 'MERN Stack', 'Power BI', 'scikit-learn'].map((skill) => (
+                <span key={skill} className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg"
+          >
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Generative AI</h3>
+            <div className="flex flex-wrap gap-2">
+              {['LangChain', 'Agents', 'LangSmith', 'RAG', 'Prompt Engineering', 'VectorDB', 'LLMs', 'Fine tuning'].map((skill) => (
+                <span key={skill} className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
         <motion.div

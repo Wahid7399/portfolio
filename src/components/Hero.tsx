@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ChevronDown, Download, Mail } from 'lucide-react'
+import { ChevronDown, Download, Mail, Linkedin } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 const Hero = () => {
@@ -96,7 +96,7 @@ const Hero = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16"
+          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-4"
         >
           <button 
             onClick={scrollToContact}
@@ -112,6 +112,22 @@ const Hero = () => {
             <Download size={20} />
             Download CV
           </button>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.7 }}
+          className="flex justify-center mb-12"
+        >
+          <a
+            href="https://linkedin.com/in/m-wahid/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-300 shadow-lg"
+          >
+            <Linkedin size={20} />
+            Connect on LinkedIn
+          </a>
         </motion.div>
 
         <motion.div

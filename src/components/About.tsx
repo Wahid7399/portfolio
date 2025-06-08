@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { User, Code, Coffee, Award } from 'lucide-react'
+import { User, Code, Award } from 'lucide-react'
 
 const About = () => {
   const stats = [
@@ -29,29 +29,33 @@ const About = () => {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
+            className="space-y-8"
           >
-            <h3 className="text-2xl font-bold text-gray-900 mb-6">My Story</h3>
-            <div className="space-y-4 text-gray-600">
-              <p>
-                I'm a passionate Full Stack Developer with a love for creating digital experiences 
-                that make a difference. My journey in tech began several years ago, and since then, 
-                I've been dedicated to crafting clean, efficient, and user-friendly applications.
-              </p>
-              <p>
-                I specialize in modern web technologies including React, Node.js, and TypeScript. 
-                I believe in writing clean, maintainable code and staying up-to-date with the latest 
-                industry trends and best practices.
-              </p>
-              <p>
-                When I'm not coding, you can find me exploring new technologies, contributing to 
-                open-source projects, or sharing knowledge with the developer community.
-              </p>
+            <div className="grid grid-cols-2 gap-4">
+              {stats.map((stat, index) => (
+                <motion.div
+                  key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  className="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300"
+                >
+                  <div className="flex items-center justify-center mb-4">
+                    <stat.icon className="w-8 h-8 text-blue-600" />
+                  </div>
+                  <div className="text-center">
+                    <p className="text-3xl font-bold text-gray-900 mb-1">{stat.number}</p>
+                    <p className="text-gray-600">{stat.label}</p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
 
             <div className="mt-8">
@@ -111,7 +115,7 @@ const About = () => {
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
-                  Dean's List 8/8 Semesters
+                  Dean&apos;s List 8/8 Semesters
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
@@ -131,29 +135,6 @@ const About = () => {
                 </li>
               </ul>
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-            className="grid grid-cols-2 gap-6"
-          >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.5 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl text-center hover:shadow-lg transition-shadow duration-300"
-              >
-                <stat.icon className="w-8 h-8 text-blue-600 mx-auto mb-3" />
-                <h4 className="text-2xl font-bold text-gray-900 mb-1">{stat.number}</h4>
-                <p className="text-gray-600 text-sm">{stat.label}</p>
-              </motion.div>
-            ))}
           </motion.div>
         </div>
       </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { ChevronDown, Download, Mail, Linkedin } from 'lucide-react'
 import { motion } from 'framer-motion'
 
@@ -10,7 +10,12 @@ const Hero = () => {
   const [loopNum, setLoopNum] = useState(0)
   const [typingSpeed, setTypingSpeed] = useState(150)
 
-  const roles = ['AI & ML Enthusiast', 'Software Engineer', 'Full Stack Developer', 'Web Developer']
+  const roles = useMemo(() => [
+    'AI & ML Enthusiast',
+    'Software Engineer',
+    'Full Stack Developer',
+    'Web Developer'
+  ], [])
 
   useEffect(() => {
     const handleTyping = () => {
@@ -52,7 +57,6 @@ const Hero = () => {
   }
 
   const downloadCV = () => {
-    // Replace with your actual CV file path
     window.open('/Resume.pdf', '_blank')
   }
 
@@ -65,7 +69,7 @@ const Hero = () => {
           transition={{ duration: 0.5 }}
         >
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6">
-            Hi, I'm{' '}
+            Hi, I&apos;m{' '}
             <span className="gradient-text">
               Muhammad Wahid
             </span>
@@ -78,7 +82,7 @@ const Hero = () => {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="text-2xl md:text-4xl text-gray-700 mb-8 h-12"
         >
-          I'm a <span className="text-blue-600 font-semibold">{text}</span>
+          I&apos;m a <span className="text-blue-600 font-semibold">{text}</span>
           <span className="animate-pulse">|</span>
         </motion.div>
 
@@ -96,37 +100,30 @@ const Hero = () => {
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
         >
-          <button 
+          <button
             onClick={scrollToContact}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-colors duration-300 flex items-center gap-2 shadow-lg hover:shadow-xl"
+            className="w-full sm:w-auto bg-blue-600 text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300 flex items-center justify-center"
           >
-            <Mail size={20} />
-            Get In Touch
+            <Mail className="w-5 h-5 mr-2" />
+            Contact Me
           </button>
-          <button 
+          <button
             onClick={downloadCV}
-            className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 flex items-center gap-2"
+            className="w-full sm:w-auto bg-white text-blue-600 px-8 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-300 flex items-center justify-center border border-blue-600"
           >
-            <Download size={20} />
+            <Download className="w-5 h-5 mr-2" />
             Download CV
           </button>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.7 }}
-          className="flex justify-center mb-12"
-        >
           <a
-            href="https://linkedin.com/in/m-wahid/"
+            href="https://www.linkedin.com/in/muhammad-wahid-7399/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors duration-300 shadow-lg"
+            className="w-full sm:w-auto bg-[#0077B5] text-white px-8 py-3 rounded-lg hover:bg-[#006399] transition-colors duration-300 flex items-center justify-center"
           >
-            <Linkedin size={20} />
-            Connect on LinkedIn
+            <Linkedin className="w-5 h-5 mr-2" />
+            LinkedIn
           </a>
         </motion.div>
 
@@ -134,10 +131,10 @@ const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5, delay: 0.8 }}
-          className="animate-bounce cursor-pointer"
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 cursor-pointer"
           onClick={scrollToAbout}
         >
-          <ChevronDown size={32} className="text-gray-600 mx-auto" />
+          <ChevronDown className="w-8 h-8 text-gray-600 animate-bounce" />
         </motion.div>
       </div>
     </section>

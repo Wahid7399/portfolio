@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect } from 'react'
 import { ChevronDown, Download, Mail, Linkedin } from 'lucide-react'
 import { motion } from 'framer-motion'
 
@@ -10,14 +10,14 @@ const Hero = () => {
   const [loopNum, setLoopNum] = useState(0)
   const [typingSpeed, setTypingSpeed] = useState(150)
 
-  const roles = useMemo(() => [
-    'AI & ML Enthusiast',
-    'Software Engineer',
-    'Full Stack Developer',
-    'Web Developer'
-  ], [])
-
   useEffect(() => {
+    const roles = [
+      'AI & ML Enthusiast',
+      'Software Engineer',
+      'Full Stack Developer',
+      'Web Developer'
+    ]
+
     const handleTyping = () => {
       const i = loopNum % roles.length
       const fullText = roles[i]
@@ -40,7 +40,7 @@ const Hero = () => {
 
     const timer = setTimeout(handleTyping, typingSpeed)
     return () => clearTimeout(timer)
-  }, [text, isDeleting, loopNum, typingSpeed, roles])
+  }, [text, isDeleting, loopNum, typingSpeed])
 
   const scrollToAbout = () => {
     const element = document.getElementById('about')

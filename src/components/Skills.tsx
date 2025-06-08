@@ -89,7 +89,7 @@ const Skills = () => {
                 {category.skills.map((skill) => (
                   <div 
                     key={skill.name}
-                    className="cursor-pointer group"
+                    className="group"
                   >
                     <div className="flex justify-between items-center mb-2">
                       <span className="text-gray-700 font-medium">{skill.name}</span>
@@ -98,9 +98,11 @@ const Skills = () => {
                       </span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div
-                        className={`${skill.color} h-2 rounded-full transition-all duration-300`}
-                        style={{ width: `${skill.level}%` }}
+                      <motion.div
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.level}%` }}
+                        transition={{ duration: 1, ease: "easeOut" }}
+                        className={`${skill.color} h-2 rounded-full`}
                       />
                     </div>
                   </div>

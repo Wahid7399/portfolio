@@ -13,8 +13,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Your Name - Full Stack Developer Portfolio",
-  description: "Professional portfolio showcasing web development projects, skills, and experience in React, Next.js, Node.js, and modern web technologies.",
+  title: "Muhammad Wahid | Portfolio",
+  description: "Full Stack Developer Portfolio",
   keywords: ["web developer", "full stack developer", "React", "Next.js", "TypeScript", "portfolio"],
   authors: [{ name: "Your Name" }],
   creator: "Your Name",

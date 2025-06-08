@@ -7,8 +7,8 @@ const About = () => {
   const stats = [
     { icon: Code, number: '3.78', label: 'CGPA' },
     { icon: Award, number: '1', label: 'Gold Medal' },
-    { icon: Award, number: '3', label: 'Bronze Medals' },
-    { icon: User, number: '5th', label: 'Batch Rank' },
+    { icon: Award, number: '4', label: 'Bronze Medals' },
+    { icon: User, number: '3rd', label: 'Batch Rank' },
   ]
 
   return (
@@ -76,35 +76,60 @@ const About = () => {
               </ul>
             </div>
 
-            <div className="space-y-4">
-              <p className="text-gray-600 dark:text-gray-300">
-                Enthusiastic about the potential of AI, Data Science, and Web Development, I am motivated to apply my skills and
-                knowledge to drive impactful insights and foster advancements in these dynamic fields.
+            <h3 className="text-2xl font-bold text-gray-900 mb-6">Education</h3>
+            <div className="space-y-4 text-gray-600">
+              <p className="font-semibold text-gray-900">
+                FAST-NUCES Chiniot - Faisalabad Campus
               </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
-                  <h3 className="text-lg font-semibold mb-2">Education</h3>
-                  <p className="text-gray-600 dark:text-gray-300">
-                    <span className="font-semibold">FAST-NUCES</span><br />
-                    Bachelor of Science in Computer Science<br />
-                    Magna Cum Laude, June 2024<br />
-                    CGPA: 3.78/4
-                  </p>
-                </div>
-                <div className="bg-white dark:bg-gray-800 p-4 rounded-lg shadow-md">
-                  <h3 className="text-lg font-semibold mb-2">Key Achievements</h3>
-                  <ul className="list-disc list-inside text-gray-600 dark:text-gray-300">
-                    <li>Gold Medalist</li>
-                    <li>4 Bronze Medals</li>
-                    <li>3rd Rank in the Batch</li>
-                    <li>Dean's List 8/8 Semesters</li>
-                    <li>CODEWARS competition Winner</li>
-                    <li>1st Position in Fast Problem Solving Challenge</li>
-                    <li>13th Position Nationwide in ICPC Regional Asia Topi</li>
-                    <li>10th Position Nationwide in Centralized Test by HEC</li>
-                  </ul>
-                </div>
-              </div>
+              <p>
+                Bachelor of Science in Computer Science
+                <br />
+                <span className="font-bold">Magna Cum Laude</span>
+                <br />
+                August 2020 - June 2024
+              </p>
+            </div>
+
+            <div className="mt-8">
+              <h4 className="text-xl font-semibold text-gray-900 mb-4">Achievements</h4>
+              <ul className="space-y-2 text-gray-600">
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  CGPA: 3.78/4
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  Gold Medalist
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  4 Bronze Medals
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  3rd Rank in the Batch
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  Dean's List 8/8 Semesters
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  CODEWARS competition Winner
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  1st Position in Fast Problem Solving Challenge
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  13th Position Nationwide in ICPC Regional Asia Topi
+                </li>
+                <li className="flex items-center">
+                  <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
+                  10th Position Nationwide in Centralized Test by HEC
+                </li>
+              </ul>
             </div>
           </motion.div>
 

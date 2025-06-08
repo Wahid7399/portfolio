@@ -63,10 +63,11 @@ const Experience = () => {
       period: 'August 2020 - June 2024',
       description: [
         'CGPA: 3.78/4',
+        '**Magna Cum Laude**',
         'Gold Medalist',
-        '3 Bronze Medals',
-        '5th Rank in the Batch',
-        'Dean\'s List 7/7 Semesters',
+        '4 Bronze Medals',
+        '3rd Rank in the Batch',
+        'Dean\'s List 8/8 Semesters',
         'CODEWARS competition Winner',
         '1st Position in Fast Problem Solving Challenge',
         '13th Position Nationwide in ICPC Regional Asia Topi',
@@ -98,67 +99,75 @@ const Experience = () => {
           {/* Timeline line */}
           <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-500 to-purple-500 rounded-full"></div>
 
-          <div className="space-y-8">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-              className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Teaching Fellow</h3>
-                  <p className="text-blue-600 dark:text-blue-400">Lahore University of Management Sciences (LUMS)</p>
-                </div>
-                <p className="text-gray-600 dark:text-gray-400">July 2024 - Current</p>
-              </div>
-              <ul className="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
-                <li>Instructed the Computational Problem Solving course to over 470 students</li>
-                <li>Designed and conducted comprehensive assessments, providing detailed evaluations and feedback</li>
-              </ul>
-            </motion.div>
+          <div className="space-y-12">
+            {experiences.map((exp, index) => (
+              <motion.div
+                key={index}
+                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className={`flex items-center ${index % 2 === 0 ? 'justify-start' : 'justify-end'}`}
+              >
+                <div className={`w-full max-w-md ${index % 2 === 0 ? 'pr-8' : 'pl-8'}`}>
+                  <div className="bg-white border border-gray-200 rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 relative">
+                    {/* Timeline dot */}
+                    <div className={`absolute top-8 w-4 h-4 rounded-full ${
+                      exp.type === 'work' ? 'bg-blue-500' : 'bg-purple-500'
+                    } border-4 border-white shadow-lg ${
+                      index % 2 === 0 ? '-right-10' : '-left-10'
+                    }`}></div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              viewport={{ once: true }}
-              className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">Software Engineer Intern</h3>
-                  <p className="text-blue-600 dark:text-blue-400">Qbatch, Faisalabad</p>
-                </div>
-                <p className="text-gray-600 dark:text-gray-400">June 2023 - July 2023</p>
-              </div>
-              <ul className="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
-                <li>Completed Intern, specializing in Web Scraping and MERN stack, with Git skills for code management</li>
-                <li>Developed and implemented web scraping solutions for real time projects using Scrapy and Scrapy Redis</li>
-              </ul>
-            </motion.div>
+                    {/* Content */}
+                    <div className="flex items-start mb-4">
+                      <div className={`p-2 rounded-lg mr-3 ${
+                        exp.type === 'work' ? 'bg-blue-100' : 'bg-purple-100'
+                      }`}>
+                        {exp.type === 'work' ? (
+                          <Briefcase className={`w-5 h-5 ${exp.type === 'work' ? 'text-blue-600' : 'text-purple-600'}`} />
+                        ) : (
+                          <GraduationCap className={`w-5 h-5 ${exp.type === 'work' ? 'text-blue-600' : 'text-purple-600'}`} />
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="text-xl font-bold text-gray-900 mb-1">{exp.title}</h3>
+                        <p className="text-lg font-semibold text-gray-700 mb-2">{exp.company}</p>
+                        <div className="flex items-center text-sm text-gray-500 mb-3">
+                          <Calendar className="w-4 h-4 mr-1" />
+                          <span className="mr-4">{exp.period}</span>
+                          <MapPin className="w-4 h-4 mr-1" />
+                          <span>{exp.location}</span>
+                        </div>
+                      </div>
+                    </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-              viewport={{ once: true }}
-              className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white">MERN Stack Intern</h3>
-                  <p className="text-blue-600 dark:text-blue-400">NETIXSOL, Faisalabad</p>
+                    <ul className="space-y-2 mb-4">
+                      {exp.description.map((item, idx) => (
+                        <li key={idx} className="text-gray-600 text-sm flex items-start">
+                          <span className="w-2 h-2 bg-gray-400 rounded-full mr-3 mt-2 flex-shrink-0"></span>
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2">
+                      {exp.technologies.map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className={`px-3 py-1 text-xs font-medium rounded-full ${
+                            exp.type === 'work' 
+                              ? 'bg-blue-100 text-blue-800' 
+                              : 'bg-purple-100 text-purple-800'
+                          }`}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-                <p className="text-gray-600 dark:text-gray-400">July 2022 - August 2022</p>
-              </div>
-              <ul className="list-disc list-inside text-gray-600 dark:text-gray-300 space-y-2">
-                <li>Completed MERN stack internship, developed scalable Node.js and Express.js backend systems for efficient APIs</li>
-                <li>Designed MongoDB databases, demonstrating proficiency in NoSQL structures</li>
-                <li>Executed end-to-end development for e-commerce projects using MERN Stack</li>
-              </ul>
-            </motion.div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

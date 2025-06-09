@@ -35,9 +35,9 @@ const About = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true }}
-            className="space-y-8"
+            className="space-y-8 md:col-span-2"
           >
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4 max-w-2xl mx-auto">
               {stats.map((stat, index) => (
                 <motion.div
                   key={stat.label}
@@ -75,7 +75,7 @@ const About = () => {
                 </li>
                 <li className="flex items-center">
                   <span className="w-2 h-2 bg-blue-600 rounded-full mr-3"></span>
-                  UI/UX Design & Prototyping
+                  Generative AI (Agents, LLMs, RAG)
                 </li>
               </ul>
             </div>

@@ -54,19 +54,19 @@ const Contact = () => {
               <div className="space-y-4">
                 <div className="flex items-center">
                   <Mail className="w-6 h-6 text-blue-600 mr-4" />
-                  <a href="mailto:muhammad.wahid@nu.edu.pk" className="text-gray-600 hover:text-blue-600">
-                    muhammad.wahid@nu.edu.pk
+                  <a href="mailto:muhammadwahid7399@gmail.com" className="text-gray-600 hover:text-blue-600">
+                    muhammadwahid7399@gmail.com
                   </a>
                 </div>
-                <div className="flex items-center">
+                {/* <div className="flex items-center">
                   <Phone className="w-6 h-6 text-blue-600 mr-4" />
                   <a href="tel:+923009739999" className="text-gray-600 hover:text-blue-600">
                     +92 300 9739999
                   </a>
-                </div>
+                </div> */}
                 <div className="flex items-center">
                   <MapPin className="w-6 h-6 text-blue-600 mr-4" />
-                  <span className="text-gray-600">Faisalabad, Pakistan</span>
+                  <span className="text-gray-600">Lahore, Pakistan</span>
                 </div>
               </div>
 
